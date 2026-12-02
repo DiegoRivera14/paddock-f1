@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calendario · Paddock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" href="../static/css/estilos.css">
+</head>
+<body>
+
+<div th:replace="~{fragmentos :: cabecera('calendario')}"></div>
+
+<main class="contenedor">
+
+    <section class="pilotos" aria-labelledby="titulo-calendario">
+        <h1 class="seccion__titulo seccion__titulo--pagina" id="titulo-calendario">Calendario <span th:text="${temporada}">2025</span></h1>
+        <p class="seccion__nota">Todas las carreras de la temporada. Pulsa en un circuito para ver sus datos y el podio.</p>
+
+        <p class="vacio vacio--noticias" th:if="${carreras.isEmpty()}">Todavía no hay carreras guardadas. Arranca la aplicación con conexión a internet para importar la temporada.</p>
+
+        <ol class="calendario" th:unless="${carreras.isEmpty()}">
+            <li class="gp" th:each="c : ${carreras}" th:classappend="${c.destacada()} ? 'gp--destacada'">
+                <div class="gp__cuando">
+                    <span class="gp__ronda" th:text="${c.ronda()}">1</span>
+                    <span class="gp__fecha" th:text="${c.fecha()}">16 de marzo</span>
+                </div>
+                <div class="gp__donde">
+                    <span class="gp__aviso" th:if="${c.destacada()}">Este fin de semana</span>
+                    <h2 class="gp__nombre" th:text="${c.nombre()}">Australian Grand Prix</h2>
+                    <a class="gp__circuito" th:href="@{/circuitos/{id}(id=${c.circuitoId()})}" href="#"
+                       th:text="${c.circuito()}">Albert Park Grand Prix Circuit</a>
+                    <span class="gp__lugar" th:text="${c.lugar()}">Melbourne, Australia</span>
+                </div>
+                <div class="gp__ganador" th:if="${c.ganador() != null}" th:style="|--equipo:${c.color()}|">
+                    <span class="gp__etiqueta">Ganador</span>
+                    <span class="gp__piloto" th:text="${c.ganador()}">Lando Norris</span>
+                    <span class="gp__equipo" th:text="${c.ganadorEscuderia()}">McLaren</span>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>
