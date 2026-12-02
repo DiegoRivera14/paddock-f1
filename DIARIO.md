@@ -175,3 +175,32 @@ N/A
 **Dudas pendientes**
 - Las nacionalidades salen en inglés ("British", "Dutch") porque así llegan de la API. Queda pendiente traducirlas.
 - Cada página de pilotos y escuderías recalcula la clasificación entera. Con una temporada es rápido, pero con muchas habría que guardarla o cachearla.
+
+## Miércoles 25 de noviembre - Miércoles 2 de diciembre de 2026
+
+**Hecho**
+- Hice la sección de calendario y circuitos en la rama feature/circuitos (PR #10):
+  - Una página /calendario con todas las carreras de la temporada en orden, su fecha, su circuito y su ganador. La carrera de la portada aparece marcada como "Este fin de semana".
+  - Una página por circuito (/circuitos/{id}) con su localidad, su país, sus coordenadas y un enlace al mapa, más el podio, la pole y la vuelta rápida de la carrera que se corrió en él.
+- Cambié en el menú "Circuitos" por "Calendario", porque a los circuitos se llega desde el calendario. Si alguien entra en /circuitos, se le redirige al calendario.
+- Probé las páginas en el navegador antes de hacer los commits y marqué el módulo como hecho en el README. Con esto, todas las secciones del menú funcionan.
+- Revisé la guía de Alura que el centro da como referencia para el README y la comparé con el README actual. Le faltan sobre todo la imagen de portada, las insignias, el índice, la lista de funcionalidades con capturas y la licencia.
+- Revisé el enunciado de la entrega parcial del 6 de diciembre: el esqueleto de la aplicación en el repositorio y los apartados 1 y 2 de la memoria.
+- Empecé la memoria: portada, índice con los 8 apartados y los apartados 1 (descripción y ámbito) y 2 (temporalización, diagrama de Gantt, retos y aprendizajes).
+
+**Aprendido**
+- Spring Data también crea consultas que combinan varias condiciones a partir del nombre del método: findByCircuitoIdAndTemporadaOrderByRonda busca las carreras de un circuito en una temporada, ordenadas por ronda.
+- Un controlador puede devolver "redirect:/calendario" en lugar del nombre de una plantilla para mandar al navegador a otra dirección.
+- Los tiempos de vuelta llegan como texto ("1:22.167"). Para saber cuál es la vuelta más rápida hay que pasarlos a milisegundos y compararlos como números.
+- Con Locale.ROOT los decimales se escriben con punto, que es lo que necesita la dirección del mapa. Con el idioma español saldrían con coma y el enlace no funcionaría.
+- Con th:href y una expresión se puede generar un enlace externo completo, y con target="_blank" y rel="noopener" se abre en una pestaña nueva de forma segura.
+- Una memoria de proyecto, además de los apartados que pide el centro, suele llevar portada, índice, conclusiones, bibliografía y anexos.
+
+**Decisiones**
+- No hay un listado aparte de circuitos: el calendario hace esa función, porque cada carrera se corre en un circuito.
+- El ganador de cada carrera se obtiene de los resultados guardados (el que tiene posición final 1), sin guardar nada nuevo en la base de datos.
+- Si un tiempo de vuelta falta o no tiene el formato esperado, no se tiene en cuenta para la vuelta rápida en lugar de provocar un error.
+- La memoria lleva los 5 apartados obligatorios del centro y, además, portada, índice, conclusiones, bibliografía y anexos. Para la entrega parcial, los apartados 3 a 8 van solo con su título y lo que incluirán.
+
+**Problemas y soluciones**
+- Si la propiedad paddock.demo.ronda no existe en application.properties, ninguna carrera se marca como "Este fin de semana", pero la página funciona igual porque tiene un valor por defecto.
