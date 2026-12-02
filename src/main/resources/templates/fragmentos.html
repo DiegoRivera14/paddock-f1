@@ -9,14 +9,14 @@
         <nav class="menu" aria-label="Principal">
             <a class="menu__enlace" th:classappend="${activa == 'inicio'} ? 'menu__enlace--activo'"
                th:href="@{/}" href="/">Inicio</a>
-            <!-- Estas secciones se activarán cuando existan sus páginas -->
             <a class="menu__enlace" th:classappend="${activa == 'pilotos'} ? 'menu__enlace--activo'"
                th:href="@{/pilotos}" href="/pilotos">Pilotos</a>
             <a class="menu__enlace" th:classappend="${activa == 'escuderias'} ? 'menu__enlace--activo'"
                th:href="@{/escuderias}" href="/escuderias">Escuderías</a>
             <a class="menu__enlace" th:classappend="${activa == 'clasificacion'} ? 'menu__enlace--activo'"
                th:href="@{/clasificacion}" href="/clasificacion">Clasificación</a>
-            <span class="menu__enlace menu__enlace--pronto" title="Próximamente">Circuitos</span>
+            <a class="menu__enlace" th:classappend="${activa == 'calendario'} ? 'menu__enlace--activo'"
+               th:href="@{/calendario}" href="/calendario">Calendario</a>
         </nav>
     </div>
 </header>
