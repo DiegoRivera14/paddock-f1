@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${circuito.nombre()} · Paddock|">Circuito · Paddock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" href="../static/css/estilos.css">
+</head>
+<body>
+
+<div th:replace="~{fragmentos :: cabecera('calendario')}"></div>
+
+<main class="contenedor">
+
+    <a class="volver" th:href="@{/calendario}" href="/calendario">← Calendario</a>
+
+    <!-- Cabecera del circuito -->
+    <section class="ficha" aria-labelledby="titulo-circuito">
+        <div class="ficha__texto">
+            <p class="ficha__nombre-pila" th:text="|${circuito.localidad()}, ${circuito.pais()}|">Melbourne, Australia</p>
+            <h1 class="ficha__apellido" id="titulo-circuito" th:text="${circuito.nombre()}">Albert Park Grand Prix Circuit</h1>
+        </div>
+    </section>
+
+    <!-- Datos del circuito -->
+    <section class="datos" aria-labelledby="titulo-datos-circuito">
+        <h2 class="seccion__titulo" id="titulo-datos-circuito">Datos</h2>
+        <dl class="datos__lista">
+            <div class="datos__fila">
+                <dt>Localidad</dt>
+                <dd th:text="${circuito.localidad()}">Melbourne</dd>
+            </div>
+            <div class="datos__fila">
+                <dt>País</dt>
+                <dd th:text="${circuito.pais()}">Australia</dd>
+            </div>
+            <div class="datos__fila">
+                <dt>Coordenadas</dt>
+                <dd>
+                    <span th:text="${circuito.coordenadas()}">-37.8497, 144.9680</span>
+                    <a class="datos__enlace" th:href="${circuito.enlaceMapa()}" href="#"
+                       target="_blank" rel="noopener">Ver en el mapa ↗</a>
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- Carreras de la temporada en este circuito -->
+    <section class="resultados" th:each="c : ${circuito.carreras()}" aria-label="Carrera en este circuito">
+        <h2 class="seccion__titulo" th:text="${c.nombre()}">Australian Grand Prix</h2>
+        <p class="seccion__nota" th:text="|Ronda ${c.ronda()} · ${c.fecha()}|">Ronda 1 · 16 de marzo de 2025</p>
+
+        <ol class="podio__lista" th:unless="${c.podio().isEmpty()}">
+            <li class="podio__puesto" th:each="p : ${c.podio()}" th:style="|--equipo:${p.color()}|">
+                <span class="podio__pos" th:text="${p.posicion()}">1</span>
+                <span class="podio__piloto" th:text="${p.piloto()}">Lando Norris</span>
+                <span class="podio__equipo" th:text="${p.escuderia()}">McLaren</span>
+                <span class="podio__datos" th:text="|Salida: ${p.salida()} · ${p.puntos()} puntos|">Salida: 1º · 25 puntos</span>
+            </li>
+        </ol>
+        <p class="vacio vacio--noticias" th:if="${c.podio().isEmpty()}">No hay resultados guardados de esta carrera.</p>
+
+        <dl class="datos__lista">
+            <div class="datos__fila">
+                <dt>Pole position</dt>
+                <dd th:text="${c.pole()}">Lando Norris</dd>
+            </div>
+            <div class="datos__fila">
+                <dt>Vuelta rápida</dt>
+                <dd th:text="${c.vueltaRapida()}">Max Verstappen (1:22.167)</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="resultados" th:if="${circuito.carreras().isEmpty()}">
+        <p class="vacio">Este circuito no tiene carreras en la temporada importada.</p>
+    </section>
+
+</main>
+
+<div th:replace="~{fragmentos :: pie}"></div>
+
+</body>
+</html>

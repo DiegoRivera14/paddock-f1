@@ -23,7 +23,7 @@ En desarrollo. Entrega parcial: 15 de noviembre. Entrega final: 6 de diciembre.
 | Pilotos | `feature/pilotos` | Hecho |
 | Escuderías | `feature/escuderias` | Hecho |
 | Clasificaciones | `feature/clasificaciones` | Hecho |
-| Calendario y circuitos | `feature/circuitos` | Pendiente |
+| Calendario y circuitos | `feature/circuitos` | Hecho |
 | Circuito interactivo (simulación) | `feature/circuito-interactivo` | Extra |
 | Login y favoritos | `feature/login-favoritos` | Extra |
 

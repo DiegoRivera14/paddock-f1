@@ -12,4 +12,7 @@ public interface CarreraRepository extends JpaRepository<Carrera, Long> {
     List<Carrera> findByTemporadaOrderByRonda(int temporada);
 
     Optional<Carrera> findByTemporadaAndRonda(int temporada, int ronda);
+
+    // Carreras de una temporada que se corren en un circuito concreto
+    List<Carrera> findByCircuitoIdAndTemporadaOrderByRonda(String circuitoId, int temporada);
 }
