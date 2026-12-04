@@ -204,3 +204,24 @@ N/A
 
 **Problemas y soluciones**
 - Si la propiedad paddock.demo.ronda no existe en application.properties, ninguna carrera se marca como "Este fin de semana", pero la página funciona igual porque tiene un valor por defecto.
+
+## Miércoles 2 - Viernes 4 de diciembre de 2026
+
+**Hecho**
+- Rehice el README siguiendo la guía de Alura que da el centro: título centrado, insignias, imagen de portada, índice, funcionalidades, galería de capturas, instrucciones de ejecución, tecnologías, estructura del código, flujo de trabajo, autor y licencia (PR #12).
+- Añadí la licencia MIT en el archivo LICENSE.
+- Guardé las capturas de las páginas en docs/capturas, con nombres sin espacios ni tildes para que GitHub las muestre bien.
+- Completé el apartado 3 de la memoria (recursos de hardware y software) y revisé los apartados 1 y 2.
+- Preparé la memoria y el enlace al repositorio para la entrega parcial.
+
+**Aprendido**
+- Un README se puede escribir con HTML dentro del Markdown para centrar el título y las imágenes.
+- Las insignias (badges) son imágenes generadas por shields.io a partir de la dirección.
+- Las imágenes del README se enlazan con rutas relativas al repositorio (docs/capturas/portada.png), así se ven en GitHub sin subirlas a otro sitio.
+- La licencia MIT permite que otros reutilicen el código siempre que citen al autor.
+
+**Problemas y soluciones**
+1. Las capturas no se veían en GitHub después de subir la rama docs/readme.
+   Causa: los tres commits se hicieron en main en lugar de en docs/readme, así que la rama se subió vacía.
+   Solución: cambiar a la rama (git checkout docs/readme), traer los commits con git merge main, subirlos con git push y fusionar el Pull Request. Después, git pull en main.
+   Aprendido: después de git checkout -b, comprobar con git branch que el asterisco está en la rama nueva antes de hacer commits.
