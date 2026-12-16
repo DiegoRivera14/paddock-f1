@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1-6DB33F" alt="Spring Boot 4.1">
   <img src="https://img.shields.io/badge/Thymeleaf-HTML%20y%20CSS-005F0F" alt="Thymeleaf con HTML y CSS">
   <img src="https://img.shields.io/badge/Base%20de%20datos-H2-1E4D8C" alt="Base de datos H2">
-  <img src="https://img.shields.io/badge/Estado-en%20desarrollo-yellow" alt="Estado: en desarrollo">
+  <img src="https://img.shields.io/badge/Estado-entrega%20final-brightgreen" alt="Estado: entrega final">
   <img src="https://img.shields.io/badge/Licencia-MIT-blue" alt="Licencia MIT">
 </p>
 
@@ -42,7 +42,7 @@ La aplicación descarga los datos de la temporada 2025 desde una API pública, l
 
 ## Estado del proyecto
 
-En desarrollo. Entrega parcial: 6 de diciembre de 2026. Entrega final: fecha por confirmar.
+Entrega final: 16 de diciembre de 2026. Entrega parcial: 6 de diciembre de 2026.
 
 | Módulo | Rama | Estado |
 |---|---|---|
@@ -54,7 +54,7 @@ En desarrollo. Entrega parcial: 6 de diciembre de 2026. Entrega final: fecha por
 | Escuderías | `feature/escuderias` | Hecho |
 | Clasificaciones | `feature/clasificaciones` | Hecho |
 | Calendario y circuitos | `feature/circuitos` | Hecho |
-| API REST | `feature/api-rest` | Pendiente |
+| API REST | `feature/api-rest` | Hecho |
 | Circuito interactivo (simulación) | `feature/circuito-interactivo` | Extra |
 | Login y favoritos | `feature/login-favoritos` | Extra |
 
@@ -65,6 +65,7 @@ En desarrollo. Entrega parcial: 6 de diciembre de 2026. Entrega final: fecha por
 - **Escuderías:** listado ordenado por el campeonato de constructores y el detalle de cada equipo, con todos los pilotos que corrieron con él y sus puntos en cada carrera.
 - **Clasificación:** clasificaciones completas de pilotos y de constructores, en dos pestañas.
 - **Calendario:** todas las carreras de la temporada con su ganador y una página por circuito con su ubicación, enlace al mapa, el podio, la pole y la vuelta rápida.
+- **API REST:** los mismos datos en JSON bajo `/api`: `/api/pilotos`, `/api/escuderias` y `/api/clasificacion` (con `?tipo=constructores` para la de constructores).
 - **Importación automática:** al arrancar por primera vez, la aplicación descarga la temporada completa y la guarda en la base de datos.
 - **Diseño adaptable:** las páginas se ajustan a móviles y ordenadores solo con CSS.
 
@@ -124,7 +125,7 @@ Los datos deportivos proceden de la API pública [Jolpica-F1](https://github.com
 ```
 src/main/java/com/diegorivera/paddock/
   config/       Seguridad y datos iniciales
-  controller/   Controladores web
+  controller/   Controladores web y de la API REST
   importador/   Cliente de la API e importación de la temporada
   model/        Entidades JPA
   repository/   Acceso a datos (Spring Data)
